@@ -11,7 +11,16 @@ def _emoji_replace(
     default_variant: str | None = None,
     _emoji_sub: _EmojiSubMethod = re.compile(r"(:(\S*?)(?:(?:\-)(emoji|text))?:)").sub,
 ) -> str:
-    """Replace emoji code in text."""
+    """Replace emoji code in text.
+
+    Emoji codes are written between colons, such as ``:name:`` or
+    ``:name-emoji:``. Text with no colon is returned unchanged, which skips
+    the regular expression and the emoji table.
+    """
+    # Keep this guard in step with the pattern: it requires a colon.
+    if ":" not in text:
+        return text
+
     from ._emoji_codes import EMOJI
 
     get_emoji = EMOJI.__getitem__
